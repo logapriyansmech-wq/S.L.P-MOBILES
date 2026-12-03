@@ -1,0 +1,5 @@
+document.getElementById('year')?.replaceChildren(document.createTextNode(new Date().getFullYear()));
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');
+toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+const form=document.getElementById('contactForm');
+form?.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const academyEmail='YOUR_EMAIL@example.com';if(academyEmail==='YOUR_EMAIL@example.com'){document.getElementById('formNote').textContent='Please set your email address in script.js (academyEmail) before using the form.';return;}const subject=encodeURIComponent('AI Academy enquiry: '+data.get('interest'));const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\nInterest: '+data.get('interest')+'\n\nMessage:\n'+data.get('message'));window.location.href='mailto:'+academyEmail+'?subject='+subject+'&body='+body;});
